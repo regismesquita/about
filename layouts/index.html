@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Site.Title }}</title>
+<meta name="description" content="{{ .Site.Params.description }}">
+<meta name="author" content="{{ .Site.Params.name }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Site.Title }}">
+<meta property="og:description" content="{{ .Site.Params.description }}">
+<meta property="og:image" content="{{ printf "images/avatars/%s" .Site.Params.avatar | absURL }}">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@das_rdsm">
+<meta name="theme-color" content="#fcfbf7">
+<style>
+:root{color-scheme:light;--paper:#fcfbf7;--ink:#172a27;--body:#394944;--accent:#006754;--muted:#586965;--line:#d6ded7;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--body);max-width:1150px;margin:auto;padding:0 min(5%,64px);font:16px/1.61 system-ui,sans-serif}
+h1,h2,h3,p,ul,figure{margin:0}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#8eb3a7;text-decoration-thickness:1px}
+a:hover{color:#004034;text-decoration:underline;text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header,nav,footer,.mark,.contact{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:14px;padding:24px 0}
+header{border-bottom:1px solid var(--line)}
+nav{gap:clamp(16px,3vw,36px);font-size:14px;font-weight:550}
+nav a,.mark,.profiles a{text-decoration:none;color:var(--ink)}
+.mark{gap:10px;font-size:18px;font-weight:750;letter-spacing:.04em}
+.mark svg{width:32px;height:31px;color:var(--accent)}
+main{display:grid;grid-template-columns:26% minmax(0,1fr);gap:8%;align-items:start;padding:clamp(38px,5vw,68px) 0}
+aside{position:sticky;top:38px}
+img{display:block;width:clamp(138px,13vw,162px);height:auto;border-radius:50%;margin-bottom:24px}
+h1,h2,.lead{font-family:var(--serif);font-weight:500;line-height:1.13;color:var(--ink);letter-spacing:-.036em;text-wrap:balance}
+h1{font-size:clamp(30px,3vw,39px);max-width:13ch;margin-bottom:12px}
+h2{font-size:clamp(28px,2.7vw,34px);margin-bottom:18px}
+h3{font-size:18px;line-height:1.4;letter-spacing:-.022em;color:var(--ink)}
+.role{font-size:16px;font-weight:650;color:var(--accent)}
+.location,footer{font-size:14px;color:var(--muted)}
+.contact{margin:18px 0;font-size:15px;gap:8px}
+.contact svg{width:17px}
+.profiles{display:grid;justify-items:start;gap:7px;font-size:15px}
+.profiles a:after,h3 a:after{content:"";display:inline-block;margin:0 0 .11em .38em;width:.47em;height:.47em;border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);background:linear-gradient(135deg, transparent 41%,var(--accent) 41% 59%,transparent 59%)}
+.lead{font-size:clamp(28px,3vw,39px);line-height:1.19;margin:-.13em 0 20px}
+p+p,article p{margin-top:12px}
+.bio{font-size:17px}
+section{border-top:1px solid var(--line);margin-top:34px;padding-top:30px;scroll-margin-top:12px}
+strong{font-weight:640;color:var(--ink)}
+#open-source h3{margin:26px 0 6px;scroll-margin-top:24px}
+.note{font-size:15px;padding-left:16px;border-left:2px solid #78a397;color:var(--muted);margin:16px 0 0}
+article{margin-top:24px}
+figure{background:#edf3ed;padding:18px 22px;margin-top:16px;border-radius:8px}
+figcaption{font-size:14px;font-weight:630;color:var(--ink);margin-bottom:10px}
+.stat{display:grid;grid-template-columns:72px 1fr 54px;align-items:center;gap:10px;font-size:14px}
+.stat+.stat{margin-top:5px}
+.track{background:#dce6de;border-radius:4px;height:8px}
+.track i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.stat b{text-align:right;font-variant-numeric:tabular-nums;font-weight:620}
+figure p{font-size:14px}
+ul{list-style:none;padding:0}
+li{display:grid;grid-template-columns:148px 1fr;gap:12px;padding:11px 0}
+li+li{border-top:1px solid #e6e9e3}
+li>a{font-weight:600;align-self:start;justify-self:start}
+footer{border-top:1px solid var(--line);flex-wrap:wrap}
+@media(min-width:821px) and (max-height:650px){aside{position:static}}
+@media(max-width:820px){
+body{max-width:710px;padding:0 6%}
+header{flex-wrap:wrap;padding:16px 0}
+nav{flex-wrap:wrap;gap:10px 20px;font-size:14px}
+main{display:block;padding:30px 0}
+aside{position:static;margin-bottom:32px}
+.identity{display:flex;align-items:center;gap:20px}
+img{width:clamp(88px,21vw,132px);margin:0}
+h1{font-size:clamp(26px,5.9vw,36px);margin-bottom:6px;max-width:18ch}
+.role,.location{font-size:14px}
+.contact{margin:18px 0 8px}
+.profiles{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:14px}
+.lead{font-size:clamp(25px,5.45vw,32px);text-wrap:pretty;margin-bottom:14px}
+.bio{font-size:16px}
+}
+@media(max-width:570px){
+header .mark{font-size:16px}
+nav{width:100%;justify-content:space-between;font-size:13px;gap:6px}
+li{grid-template-columns:1fr;gap:4px}
+section{margin-top:26px;padding-top:24px}
+figure{padding:14px}
+.identity{gap:14px}
+.profiles{column-gap:13px}
+}
+@media(max-width:370px){nav,.profiles{font-size:12px}.profiles{column-gap:9px}h1{font-size:23px}.role{font-size:13px}}
+@media print{aside{position:static}section,article,li{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="mark" href="#top" aria-label="RDSM home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 10 16 3 30 10 16 17Z" fill="#d2e8de"/><path d="M2 16 16 23 30 16M2 22 16 29 30 22"/></svg>RDSM</a>
+<nav aria-label="On this page"><a href="#inference">Inference</a><a href="#models">Models</a><a href="#datasets">Datasets</a><a href="#open-source">Open source</a></nav>
+</header>
+<main>
+<aside aria-label="Profile">
+<div class="identity">
+<img src="/images/avatars/{{ .Site.Params.avatar }}" width="400" height="400" alt="Portrait of {{ .Site.Params.name }}">
+<div><h1>{{ .Site.Params.name }}</h1><div class="role">Inference engineer</div><div class="location">Dublin, Ireland</div></div>
+</div>
+<a class="contact" href="mailto:{{ .Site.Params.email }}"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="m2 3 8 6 8-6"/></svg>{{ .Site.Params.email }}</a>
+<div class="profiles"><a href="https://github.com/regismesquita">GitHub</a><a href="https://huggingface.co/rdsm">Hugging Face</a><a href="https://www.linkedin.com/in/regismesquita">LinkedIn</a><a href="https://x.com/das_rdsm">X</a></div>
+</aside>
+<div>
+<div class="bio">
+<p class="lead">I build inference systems that keep latency low as traffic grows.</p>
+<p>I manage global fleets of NVIDIA B300 GPUs and optimize inference daily with <strong>vLLM</strong> and <strong>SGLang</strong>.</p>
+<p>I also manage <a href="#models">agent swarms</a> that train and evaluate models. I build <a href="#tools">MCP servers</a> that connect assistants to tools and other agents. My background spans engineering and management in telecom, industrial automation, consulting, government and nonprofits.</p>
+</div>
+<section id="inference"><h2>Inference engineering</h2>
+<p><strong>Model and serving stack optimization.</strong> I continually evaluate new workloads and tune both the models and the serving stack, from inference engines to caching and routing. My goal is to maximize profitability while meeting customers’ expectations for speed, reliability and response quality.</p>
+<p><strong>Benchmarking and evaluation design.</strong> I design benchmarks that reflect each workload and compare latency, throughput and cost per request across serving configurations. I also test whether the model’s answers meet the needs of that use case.</p>
+<p><strong>Distributed KV caching.</strong> I use Mooncake with RDMA to share cached context across GPU servers. Reusing computations for repeated prompt prefixes increases throughput, lowers latency and reduces GPU cost per request.</p>
+<p><strong>Traffic routing.</strong> I build proxies that shift traffic between regions while keeping cache hit rates high and response times consistent.</p>
+<p><strong>Custom stacks for new serving modalities.</strong> At Telnyx, I designed and implemented the Decision Models API.</p>
+<p><strong>Executive reporting.</strong> I build Grafana dashboards that help executives track inference performance.</p>
+<p><strong>Agentic security.</strong> I use AI agents for red teaming and blue teaming to test defenses and improve detection and response.</p>
+</section>
+<section id="models"><h2>Model training and evaluation</h2>
+<p><strong>Task-specific evaluations.</strong> I build benchmarks for specific tasks. For coding agents, I measure both task completion and how the agent uses tools. For <a href="#datasets">dictation</a>, I check whether the cleaned transcript preserves the speaker’s meaning.</p>
+<p><strong>Agent swarms.</strong> I set up autonomous reinforcement learning runs for coding agents and publish the resulting adapters, merged weights and quantized builds.</p>
+<article><h3><a href="https://huggingface.co/rdsm/inkling_hermes_tune-inkling-2-mini-rl-merged">Inkling 2 Mini for Hermes</a></h3>
+<p>Could the model learn to use structured tools instead of shell commands? The swarm built Docker tasks, compared training methods, ran eight rounds of review and selected a checkpoint.</p>
+<figure><figcaption>Structured tool-use score on 30 held-out tasks</figcaption>
+<div class="stat"><span>Base</span><span class="track"><i style="width:28.1%;background:#738e83"></i></span><b>28.1%</b></div>
+<div class="stat"><span>Fine-tune</span><span class="track"><i style="width:97%"></i></span><b>97.0%</b></div>
+<p>The fine-tune passed 117 of 120 attempts, one fewer than the base model. The biggest change was how the agent worked.</p></figure>
+</article>
+<article><h3><a href="https://huggingface.co/rdsm/qwen4_hermes_tune-qwen4-35b-a3b-rl-v2-merged">Qwen4 35B Terminal Hermes</a></h3>
+<p>Did a larger reasoning budget help? In the FP8 evaluation, v2 solved 89 of 106 tasks and v1 solved 87. Both solved 34 of 42 held-out tasks. I also published <a href="https://huggingface.co/collections/rdsm/qwen4-35b-hermes-rl-v2-terminal-hermes">GGUF and MLX builds</a>.</p></article>
+</section>
+<section id="datasets"><h2>Model specialization and dataset creation</h2>
+<article><h3><a href="https://huggingface.co/collections/rdsm/parakeet-fullft">Voice dictation</a></h3>
+<p>I fine-tuned LFM2.5, SmolLM2 and Qwen3.5 to clean up speech-to-text output in voice dictation software. I created a dataset of <a href="https://huggingface.co/datasets/rdsm/parakeet-stt-redone">108,276 transcript pairs</a> by relabeling existing transcripts for punctuation, paragraph breaks and filler removal.</p>
+<p>On 100 held-out pairs, the <a href="https://huggingface.co/rdsm/LFM2.5-350M-Base-parakeet-150k-FullFT">LFM2.5 model</a> scored 72% for semantic agreement and 44% for exact text matches.</p></article>
+<article><h3><a href="https://huggingface.co/rdsm/QwenPhi-4-0.5B-Draft">QwenPhi vocabulary transplant</a></h3>
+<p>I paired existing prompts with Phi-4 responses to create and publish a training dataset of <a href="https://huggingface.co/datasets/rdsm/phi4-conversations">19,960 examples</a>. I transplanted Phi-4’s vocabulary into Qwen2.5-0.5B-Instruct and used the dataset to test whether fine-tuning could help the smaller model predict Phi-4’s next tokens for speculative decoding.</p></article>
+</section>
+<section id="open-source"><h2>Open-source work</h2>
+<p class="note">Most of my engineering work is internal to my company, so I can’t share it publicly. These contributions and personal projects represent a small part of what I do.</p>
+<h3 id="contributions">Contributions to third-party projects</h3>
+<ul>
+<li><a href="https://github.com/BerriAI/litellm/pull/7079">LiteLLM</a><span>I added control over how long Ollama keeps a model loaded between requests.</span></li>
+<li><a href="https://github.com/OpenHands/OpenHands/pull/9759">OpenHands</a><span>I enabled function calling for Kimi K2 on Groq and a <a href="https://github.com/OpenHands/OpenHands/pull/5278">workflow token fallback</a> for the GitHub resolver.</span></li>
+<li><a href="https://github.com/assafelovic/gpt-researcher/pull/1144">GPT Researcher</a><span>I added o3-mini support, including the reasoning effort setting.</span></li>
+<li><a href="https://github.com/Renset/macai/pull/34">MacAI</a><span>I added support for citations in Perplexity responses.</span></li>
+</ul>
+<h3 id="tools">Personal projects</h3>
+<ul>
+<li><a href="https://github.com/regismesquita/MCP_A2A">MCP to A2A</a><span>I built a Python bridge that lets an MCP client register servers, discover agents and call them by name.</span></li>
+<li><a href="https://github.com/regismesquita/timetagger-mcp">TimeTagger MCP</a><span>A FastMCP server that lets an assistant start and stop timers, update records and summarize time by tag.</span></li>
+<li><a href="https://github.com/regismesquita/ollama_proxy">Ollama proxy</a><span>I wanted to use my Ollama apps with LiteLLM. This Go adapter translates model lists, chat requests and streaming responses.</span></li>
+<li><a href="https://github.com/regismesquita/mlx-tb-moe">mlx-tb-moe</a><span>An agent-built experiment comparing ways to split a 748B model’s weights across two Macs connected by Thunderbolt. <a href="https://github.com/regismesquita/mlx-tb-moe/blob/main/docs/BENCHMARK_RESULTS.md">Benchmark report</a></span></li>
+</ul>
+</section>
+</div>
+</main>
+<footer><span>{{ .Site.Params.name }}</span><a href="#top">Back to top</a></footer>
+</body></html>
